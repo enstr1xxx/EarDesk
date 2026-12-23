@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s);let pl=localStorage.lang==='pl';const t=(a,b)=>pl?b:a;
-const model=JSON.parse(localStorage.model),demo=sessionStorage.preview==='1',name=model.name.replace(/^(Buds Pro|Neckband Pro)$/,'CMF $1').replace(/^Ear /,'Nothing Ear ').replace('Nothing ear','Nothing Ear');
+const model=FASTPAIR_MODELS[localStorage.sku]||JSON.parse(localStorage.model),demo=sessionStorage.preview==='1',name=model.name.replace(/^(Buds Pro|Neckband Pro)$/,'CMF $1').replace(/^Ear /,'Nothing Ear ').replace('Nothing ear','Nothing Ear');
 const single=['B170','B164','B175','B186','B192'].includes(model.base);
 const d=document.createElement('main');d.id='desk';document.body.append(d);document.documentElement.lang=t('en','pl');
 const icons={
@@ -260,7 +260,7 @@ function render(){
  if(!demo)line('Bluetooth address',null,null,(sessionStorage.addr||'').toUpperCase().match(/../g)?.join(':'));
  line('Firmware version',null,null,firmwareVersion||'—');
  block(cards,'hint',t('Use Nothing X on your phone for firmware updates.','Aktualizacje oprogramowania są dostępne w Nothing X na telefonie.'));
- line('Ear Desk',null,null,'2.1 · ENSTERRR');break;
+ line('Ear Desk',null,null,'2.1.1 · ENSTERRR');break;
  }
 }
 function keyFor(k){return k==='c'&&!$('ring_button-c')?'l':k}

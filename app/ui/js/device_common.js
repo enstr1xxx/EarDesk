@@ -204,7 +204,7 @@ const QUICK_SETTINGS_FULL_HTML = `                                        <div i
                                             </div>
                                             <div class="rounded-xl pt-5 pb-5 mt-1 grid grid-cols-2 grid-rows-1 -ml-16" id="case_ear">
                                                 <div id="setting_title" class=" text-sm ml-5 text-gray-200">
-                                                    <img id="case-img" src="../assets/b172_black_case.svg" class='mr-2 h-20 -mt-5 -mb-5 float-right' />
+                                                    <img id="case-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" class='mr-2 h-20 -mt-5 -mb-5 float-right' />
                                                 </div>
                                                 <div id="settings_subtitle" class="text-sm ml-5 text-white">
                                                     <div id="battery-c" class='text-center'>
@@ -466,7 +466,7 @@ function sharedPageUsesThreeStageBass() {
 const HEADER_EARBUD_HTML = `                        <div id="image-container"
                              class='justify-center items-center flex relative ease-in-out duration-300'>
                             <div id="left_ear" class='w-52 ease-in-out duration-300'>
-                                <img src="../assets/b172_black_case.svg"
+                                <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                                      class='h-44 duration-500 ease-in-out relative cursor-pointer'
                                      onclick="transToLeftGest('l'); loadCurrentGestures('l')" id="left_ear_peace"
                                      style="z-Index:100; margin: auto; transform: scale(0.85);" />
@@ -483,7 +483,7 @@ const HEADER_EARBUD_HTML = `                        <div id="image-container"
                                 </div>
                             </div>
                             <div id="right_ear" class='w-52 w-34 ease-in-out duration-300'>
-                                <img src="../assets/b172_black_case.svg"
+                                <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                                      class='h-44 w-34 margin-auto duration-[2s] ease-in-out cursor-pointer'
                                      onclick="transToLeftGest('r'); loadCurrentGestures('r')" id="right_ear_peace" style="margin: auto; transform: scale(0.85);" />
                                 <div id="right_ear_battery" class="ease-in-out duration-300" style="opacity: 100; margin-top: -10px;">
@@ -503,7 +503,7 @@ const HEADER_EARBUD_HTML = `                        <div id="image-container"
 const HEADER_HEADPHONE_HTML = `                        <div id="image-container"
                              class='justify-center items-center flex relative ease-in-out duration-300'>
                             <div id="left_ear" class='w-52 ease-in-out duration-300 flex flex-col items-center'>
-                                <img src="../assets/b172_black_case.svg"
+                                <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                                      class='h-44 duration-500 ease-in-out relative cursor-pointer'
                                      onclick="transToLeftGest('l'); loadCurrentGestures('l')" id="left_ear_peace"
                                      style="z-Index:100; transform: scale(0.85);" />

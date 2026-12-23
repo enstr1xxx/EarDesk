@@ -1,4 +1,4 @@
-Ear Desk 2.1, Windows edition by ENSTERRR, modified 2026-12-23.
+Ear Desk 2.1.1, Windows edition by ENSTERRR, modified 2026-12-23.
 This independent desktop edition is not endorsed by Nothing Technology Limited.
 
 Third-party notices
@@ -8,7 +8,7 @@ https://github.com/radiance-project/ear-web   108c85457722f10475873f84425964cc04
 Additional CMF Buds Neo files and device configuration from https://earweb.bttl.xyz/
 Changes include Windows RFCOMM transport, local WebView2 host, device selection, offline preview,
 a new desktop UI and navigation, translation, model integration and tests.
-This distribution replaces product images and bundled fonts with original generic SVG artwork and system fonts. Product names and trademarks belong to their respective owners.
+This private edition uses system fonts and restores the original product images from the sources above. WebP product artwork belongs to the respective rights holders and is excluded from the software license. No redistribution permission for those images is granted by this project. Product names and trademarks belong to their respective owners.
 Microsoft WebView2 SDK 1.0.2903.40 is distributed with separate license and notices in ../app.
 
 
