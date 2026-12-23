@@ -21,7 +21,7 @@ Windows 10 or 11 x64, .NET Framework 4.8, Microsoft Edge WebView2 Runtime and Bl
 
 Remove both earbuds before using the search tone. Firmware updates remain in the mobile application.
 
-This edition uses original schematic illustrations and system fonts. The illustrations indicate colour and device type and are not exact product renders. The application stores preferences locally under `%LOCALAPPDATA%\EarDesk`.
+This private edition includes model-specific product images and uses system fonts. Product artwork is not covered by the code license. See [third-party notices](licenses/NOTICES.txt) before redistribution. The application stores preferences locally under `%LOCALAPPDATA%\EarDesk`.
 
 ## Build and test
 
@@ -32,7 +32,7 @@ Run the following from the repository root in Windows PowerShell with the .NET F
 node test.cjs
 ```
 
-The optional offline tests require Node.js 20 or newer. They validate model routing, asset coverage, command framing and packet handling. They do not certify every device. Run `node art.cjs` to regenerate the schematic illustrations and `.\icon.ps1` to regenerate the icon.
+The optional offline tests require Node.js 20 or newer. They validate model routing, asset coverage, command framing and packet handling. They do not certify every device. Run `node art.cjs` to regenerate optional schematic alternatives and interface icons and `.\icon.ps1` to regenerate the icon.
 
 ## Credits and licensing
 

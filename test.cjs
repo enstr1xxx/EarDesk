@@ -8,7 +8,13 @@ const models=run('FASTPAIR_MODELS'),pages=new Set();
 for(const [sku,m] of Object.entries(models)){
  box.switchViewFromModelID(m,sku);
  const file=box.window.location.href.slice(1);pages.add(file);assert(fs.existsSync(file),file);
- for(const [key,path] of Object.entries(m))if(key.endsWith('Img')&&path)assert(fs.existsSync('js/'+path),path);
+ for(const [key,path] of Object.entries(m))if(key.endsWith('Img')&&path){
+  assert.match(path,/\.webp$/);
+  const bytes=fs.readFileSync('js/'+path);
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',path);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',path);
+  assert.equal(bytes.readUInt32LE(4)+8,bytes.length,path);
+ }
 }
 assert.equal(pages.size,21);
 run('var frames=[];writeFrame=f=>frames.push(f)');

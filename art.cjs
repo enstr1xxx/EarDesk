@@ -10,7 +10,7 @@ const shell='fill="url(#shell)" stroke="#85858c" stroke-width="2"';
 const pod='<g transform="rotate(-12)"><rect x="-43" y="-120" width="86" height="280" rx="43" '+shell+'/><circle cx="-38" cy="-70" r="77" '+shell+'/><circle cx="-38" cy="-70" r="76" fill="url(#shine)"/><circle cx="-38" cy="-70" r="52" stroke="#fff" stroke-opacity=".28" fill="#141617"/><path d="M-65 -70v6m13-19v24m14-36v50m14-34v18m13-14v6" stroke="#eee" stroke-width="6"/><path d="M-9 135h18" stroke="#1b1b1c" stroke-width="6"/></g>';
 const phones='<path d="M105 266V182a155 143 0 0 1 310 0v84" fill="none" stroke="url(#shell)" stroke-width="42"/>'+[125,395].map(x=>'<g transform="translate('+x+' 264)"><rect x="-65" y="-99" width="130" height="198" rx="60" '+shell+'/><rect x="-50" y="-79" width="100" height="158" rx="49" fill="#121315"/><path d="M-23 -7v14M-8 -30v60M8 -19v38M23 -11v22" stroke="#ccc" stroke-width="7"/></g>').join('');
 const box='<rect x="94" y="74" width="332" height="262" rx="96" '+shell+'/><path d="M95 185h330" stroke="#141414" stroke-width="5"/><rect x="245" y="231" width="30" height="6" rx="3" fill="white"/>';
-const ids=new Set(fs.readFileSync('js/control.js','utf8').match(/b\d+_\w+_\w+\.svg/g));
+const ids=new Set(fs.readFileSync('js/control.js','utf8').replaceAll(".webp",".svg").match(/b\d+_\w+_\w+\.svg/g));
 for(const file of ids){
  const [id,color,part]=file.split('_');
  const mono=['b170','b164','b175','b186','b192','b198'].includes(id);
