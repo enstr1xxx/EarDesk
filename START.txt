@@ -1,0 +1,52 @@
+EAR DESK   /   2.1   /   ENSTERRR
+
+Windows 10 or 11 x64 · Bluetooth Classic · .NET Framework 4.8 · Microsoft Edge WebView2 Runtime
+
+ENGLISH
+
+Extract the entire ZIP, then open app\EarDesk.exe. Keep the DLL files and ui folder beside it.
+This portable build is unsigned. Close other headphone control apps before connecting.
+
+1. Pair your headphones in Windows and connect them for audio.
+2. Select your headphones from the model list or use + to search. Choose the matching Bluetooth device.
+   Refresh with ↻ if you have just paired it. The list includes devices remembered by Windows.
+3. Choose Connect. Preview offline uses simulated data and sends nothing to your headphones.
+4. Use the language menu at the top right to switch between English and Polish.
+5. The bass switch changes the effect immediately. Open its tile to adjust the intensity.
+   Use Controls for gestures and Device Settings for the ear tip test and Find my earbuds.
+   Take both earbuds out of your ears before starting a search tone. Press STOP before leaving.
+6. Disconnect ends the control session. Forget device only clears the saved selection in Ear Desk.
+   Settings and the last selection are stored under %LOCALAPPDATA%\EarDesk.
+
+Hardware variant is hidden under Advanced for models with multiple device profiles.
+It determines the supported commands and settings. The default profile is a starting point.
+A Bluetooth name alone does not confirm the exact revision. Colour changes the picture.
+Features depend on the device and firmware. Use the mobile app to install firmware updates.
+
+POLSKI
+
+Wypakuj cały ZIP i otwórz app\EarDesk.exe. Zachowaj obok niego biblioteki DLL i katalog ui.
+Ta wersja przenośna nie ma podpisu cyfrowego. Zamknij inne aplikacje sterujące słuchawkami.
+
+1. Sparuj słuchawki w Windows i połącz je w celu odtwarzania dźwięku.
+2. W prawym górnym rogu wybierz Polski. Aplikacja zapamięta język.
+3. Kliknij nazwę modelu lub + i wybierz słuchawki. Wskaż odpowiednie urządzenie Bluetooth.
+   Przycisk ↻ odświeża listę urządzeń zapisanych w Windows.
+4. Kliknij Połącz. Podgląd bez połączenia pokazuje przykładowe dane i nie wysyła poleceń.
+5. Przełącznik basu włącza efekt. Kliknij kafelek, aby ustawić jego poziom.
+   W Sterowaniu zmienisz gesty. W Ustawieniach urządzenia znajdziesz test dopasowania i szukanie.
+   Przed włączeniem głośnego sygnału wyjmij obie słuchawki z uszu. Zakończ przyciskiem STOP.
+6. Rozłącz kończy sesję sterowania. Zapomnij urządzenie usuwa wybór zapisany w aplikacji.
+   Preferencje są przechowywane w %LOCALAPPDATA%\EarDesk.
+
+Wariant sprzętowy jest w opcjach zaawansowanych tylko dla modeli z kilkoma profilami.
+Określa obsługiwane polecenia i funkcje. Jeśli nie znasz kodu, zacznij od domyślnego.
+Sama nazwa Bluetooth nie potwierdza rewizji sprzętu. Kolor zmienia ilustrację.
+Dostępność funkcji zależy od modelu i oprogramowania. Aktualizacje wykonuj w aplikacji mobilnej.
+
+SOURCE
+
+Desktop.cs, Radio.cs and app\ui contain the source. Run .\build.ps1 in PowerShell to build.
+The icon is included. To recreate it, run .\icon.ps1 before building. Run node test.cjs with Node 20+
+to check the model catalogue and protocol offline. See licenses and app\LICENSE for third-party notices.
+

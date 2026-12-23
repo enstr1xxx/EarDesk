@@ -1,0 +1,8 @@
+/app/*.exe
+**/*.WebView2/
+*.log
+*.zip
+*.pdb
+.vs/
+.env
+.env.*
