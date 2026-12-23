@@ -34,6 +34,6 @@ node test.cjs
 
 The optional offline tests require Node.js 20 or newer. They validate model routing, asset coverage, command framing and packet handling. They do not certify every device. Run `node art.cjs` to regenerate optional schematic alternatives and interface icons and `.\icon.ps1` to regenerate the icon.
 
-## Credits and licensing
+## Licensing
 
-Independent project, unaffiliated with Nothing Technology Limited. Device names identify compatible products. Includes modified software from [Ear (web)](https://github.com/radiance-project/ear-web) by RapidZapper, Bendix and contributors. See [LICENSE](LICENSE) and [third-party notices](licenses/NOTICES.txt).
+Independent project, unaffiliated with Nothing Technology Limited. Device names identify compatible products. See [LICENSE](LICENSE) and [third-party notices](licenses/NOTICES.txt).
