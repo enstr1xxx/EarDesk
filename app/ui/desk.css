@@ -1,0 +1,107 @@
+@font-face{font-family:Desk;src:local("Segoe UI")}@font-face{font-family:Desk;font-weight:700;src:local("Segoe UI Bold")}
+
+:root{color-scheme:dark;--panel:#1d1d1d;--soft:#ababab;--snow:#f2f2f2}
+body.ear{background:#000!important;color:var(--snow);width:auto!important;height:auto!important;display:block!important;overflow:auto!important;margin:0;font:16px Desk,'Segoe UI',sans-serif;scrollbar-color:#555 #000}
+#desk,#desk *{box-sizing:border-box}#desk{max-width:1360px;margin:auto;padding:0 clamp(22px,4vw,70px);min-height:100vh;display:flex;flex-direction:column}
+#desk button,#desk select,#desk input{font:inherit;color:inherit;border:0;cursor:pointer}#desk button{background:transparent;padding:0}
+#desk button:hover:not(:disabled),#desk select:hover{filter:brightness(1.25)}#desk button:disabled{opacity:.42;cursor:default}
+#desk button:active:not(:disabled){transform:scale(.98)}#desk :focus-visible{outline:2px solid #fff;outline-offset:3px}
+#desk [hidden]{display:none!important}
+#desk h1,#desk h2{font:bold clamp(32px,3.8vw,52px)/1 Cambria,Georgia,serif;letter-spacing:-.06em;margin:0}
+#desk h2{font-size:clamp(25px,3vw,39px);text-align:center}
+#desk header,#desk footer,.drow,.dhead,.dnav{display:flex;align-items:center;gap:12px}
+#desk header,#desk footer,.drow{justify-content:space-between}
+#desk header{padding:30px 0 24px}#desk footer{font:13px Desk;color:#959595;padding:22px 0;margin-top:auto}
+#desk .round,#desk .lang{background:var(--panel);border-radius:100px;padding:0 16px;height:42px;font-size:14px}
+#desk .round{display:grid;place-items:center;width:44px;height:44px;padding:0;flex-shrink:0}
+#desk svg{width:24px;height:24px;display:inline-block;vertical-align:middle;flex-shrink:0}
+#desk .layout{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(20px,4vw,64px);flex:1;align-items:start}
+#desk .hero{position:sticky;top:24px;min-width:0;text-align:center;align-self:start;display:flex;flex-direction:column;justify-content:center;min-height:min(67vh,680px);gap:22px}
+#desk .product{display:block;width:100%;height:clamp(200px,40vh,470px);object-fit:contain;filter:brightness(1.13)}
+#desk .surface,#desk .tile,#desk .line{background:var(--panel);border-radius:24px;padding:22px;text-align:left;min-width:0}
+#desk .surface h3,#desk .tile b,#desk .line b{font:bold 19px/1.2 Desk;margin:0;display:block}
+#desk .sub,#desk small{display:block;font:15px/1.4 Desk;color:var(--soft);margin-top:5px}
+#desk .stack{display:flex;flex-direction:column;gap:7px;min-width:0}
+#desk .form{align-self:center;gap:14px}#desk .form label{display:block;font-weight:bold;margin-bottom:12px;font-size:18px}
+#desk select:not(.lang),#desk .field,#desk .primary,#desk .secondary{width:100%;background:#313131;border-radius:16px;padding:15px 18px;font:16px Desk;min-width:0}
+#desk .field{display:flex;align-items:center;justify-content:space-between}
+#desk .primary,#desk .secondary{background:var(--snow);color:#111;border-radius:40px;font-weight:bold}
+#desk .secondary{background:var(--panel);color:var(--snow)}
+#desk .smallbtn{color:#ccc;font-size:14px}#desk .smallbtn:hover{text-decoration:underline}
+#desk summary{cursor:pointer;color:#bbb;font-size:15px}#desk details[open] summary{margin-bottom:14px}
+#desk #colors,.meters,.modes,.parts{display:flex;align-items:center;justify-content:center;gap:18px}
+#desk #colors button{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px #555}
+#desk #colors .on{outline:2px solid #fff;outline-offset:4px}
+#desk dialog{margin:auto;border:none;border-radius:26px;background:#151515;color:white;width:min(660px,92vw);padding:24px;max-height:85vh}
+#desk dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
+#desk .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px}
+#desk .catalog button{padding:12px;background:#232323;border-radius:18px;font-size:14px}
+#desk .catalog img{height:92px;width:100%;object-fit:contain;display:block;margin-bottom:8px}
+#desk .meter{width:76px;font-weight:bold;font-size:15px}
+#desk .meter i{height:4px;background:#333;border-radius:8px;display:block;margin-bottom:11px;overflow:hidden}
+#desk .meter em{display:block;background:#eee;height:100%;border-radius:8px}
+#desk .modes{justify-content:space-around;gap:5px;margin:20px 0 0}
+#desk .mode{flex:1;color:#bcbcbc;font:14px Desk;display:flex;flex-direction:column;align-items:center;gap:10px}
+#desk .mode i{background:#333;border-radius:50%;width:62px;height:62px;display:grid;place-items:center}
+#desk .mode svg{width:29px;height:29px}
+#desk .mode.on{color:white}#desk .mode.on i,#desk .selected{color:#171717;background:#f3f3f3}
+#desk .strength{display:flex;gap:4px;margin-top:16px}#desk .strength button{flex:1;font-size:14px;padding:8px;border-radius:24px}
+#desk .tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#desk .tile{min-height:129px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#desk .tile svg,#desk .tile .toggle{margin-top:auto}#desk .toggle{display:inline-block;width:43px;height:27px;border-radius:20px;padding:3px;background:#969696;flex-shrink:0}
+#desk .toggle:before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:#000;transition:transform .16s}
+#desk .toggle.on{background:#fff}#desk .toggle.on:before{transform:translateX(16px)}
+#desk .line{display:flex;gap:15px;align-items:center;width:100%;min-height:72px}
+#desk .line b{flex:1;font-size:17px}#desk .line span{color:#bbb;text-align:right}
+#desk .hint{color:#aaa;font-size:14px;padding:2px 14px 14px;margin:0}
+#desk .parts button{flex:1;color:#aaa}#desk .parts img{width:100%;height:80px;object-fit:contain;opacity:.46;margin-bottom:9px}
+#desk .parts .on img{opacity:1}#desk .parts .on{color:white}
+#desk .parts{margin-bottom:20px}
+#desk .dnav{flex-wrap:wrap}#desk .thumb{width:52px;height:52px;border-radius:100%;border:1px solid #444;padding:6px;position:relative}
+#desk .thumb img{height:100%;width:100%;object-fit:contain}#desk .thumb.on{background:#eee}
+#desk .dot:after{content:'';position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:#16bb68}
+#desk .alert{color:#ff7378}#desk .label{font-size:14px;color:#bbb}
+#container_one{position:fixed!important;left:-12000px!important;top:0!important;transform:none!important;pointer-events:none}
+#popup_container{position:fixed!important;inset:0!important;display:grid!important;place-items:center;color:white;font:16px Desk;transform:none!important}
+#popup_background{position:absolute!important;inset:0;backdrop-filter:blur(6px)}
+#popup_content{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:0!important;background:#222!important;padding:26px;border-radius:22px;max-height:90vh;overflow:auto;max-width:94vw;width:fit-content!important}
+#desk #test,#desk #pages_container_two{position:static!important;width:100%!important;opacity:1!important;z-index:auto!important;margin:0!important;transform:none!important}
+#desk #test [id=ring_button],#desk #pages_container_two #settings_title{display:none!important}
+#desk #test [onclick]{border-radius:10px;background:#1d1d1d;padding:18px 34px 18px 18px;margin:4px 0;position:relative}
+#desk #test [onclick]:after{content:'›';position:absolute;right:16px;top:calc(50% - 15px);font-size:22px}
+#desk #test [id=setting_title]{font:bold 17px Desk;margin:0}#desk #test [id^=settings_subtitle]{font:15px Desk;color:#bbb;margin:5px 0 0}
+#desk #pages_container_two{background:#1d1d1d;border-radius:24px;padding:18px 0;height:auto!important}
+#desk .eq-button{background:black;padding:14px 8px;font-size:15px}
+#desk .eq-button[style*="background-color: white"],#desk .eq-button[style*="255, 255, 255"]{color:black}
+#desk input[type=range]{width:100%;accent-color:white;margin:25px 0 10px}
+@media(max-width:850px){#desk .layout{grid-template-columns:.8fr 1.2fr;gap:18px}#desk .surface,#desk .tile,#desk .line{padding:15px}#desk .mode{font-size:12px}#desk .tile b{font-size:16px}#desk .hero{min-height:50vh}}
+@media(max-width:710px){#desk .layout{display:block}#desk .hero{position:static;min-height:0;margin-bottom:25px}#desk .product{height:180px}#desk .catalog{grid-template-columns:1fr 1fr}}
+#desk #question{width:min(410px,90vw);border-radius:28px;background:#202020;text-align:center;padding:26px;box-shadow:0 28px 90px #000b}
+#desk #question h2{font:700 23px/1.2 Desk;letter-spacing:-.03em}
+#question p{color:#c2c2c2;font:16px/1.5 Desk;margin:12px auto 24px;max-width:330px}
+#question .actions,#question .art{display:flex;align-items:center;justify-content:center;gap:8px}
+#question .art{margin:0 auto 15px}
+#question .art img{width:46%;height:145px;object-fit:contain;filter:brightness(1.13)}
+#desk #question .actions button{padding:14px 8px;flex:1}
+#desk #question .secondary{background:#363636}
+#desk .findArt{width:62px;height:68px;object-fit:contain;filter:brightness(1.18)}
+#desk #test div:not([onclick]):has(> [id=setting_title]){padding-inline:18px}
+@keyframes deskIn{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes dimIn{from{opacity:0}to{opacity:1}}
+@keyframes listening{to{opacity:.55;transform:scale(.94)}}
+@keyframes switchRight{from{transform:translateX(0)}to{transform:translateX(16px)}}
+@keyframes switchLeft{from{transform:translateX(16px)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:no-preference){
+ #desk .layout{animation:deskIn .32s cubic-bezier(.2,.8,.25,1)}
+ #desk dialog[open]{animation:deskIn .23s cubic-bezier(.2,.8,.25,1)}
+ #desk dialog[open]::backdrop{animation:dimIn .23s ease-out}
+ #desk dialog.closing[open]{animation:deskIn .15s ease-in reverse both}
+ #desk dialog.closing[open]::backdrop{animation:dimIn .15s ease-in reverse both}
+ #desk .art.testing img,#desk .alert .findArt{animation:listening .85s ease-in-out infinite alternate}
+ #desk button,#desk .mode i,#desk .parts img,#desk select{transition:background-color .19s,color .19s,filter .19s,transform .18s,opacity .18s}
+ #desk .tile:hover,#desk button.line:hover{transform:translateY(-2px)}
+ #desk .mode:hover i,#desk .thumb:hover,#desk #colors button:hover{transform:scale(1.065)}
+ #desk .toggle.changed.on:before{animation:switchRight .21s ease-out}
+ #desk .toggle.changed:not(.on):before{animation:switchLeft .21s ease-out}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
