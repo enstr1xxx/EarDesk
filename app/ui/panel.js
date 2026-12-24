@@ -121,7 +121,6 @@ for(const n of new Set(Object.values(FASTPAIR_MODELS).map(m=>m.name))){
  const id=localStorage.getItem('color:'+(row[1].altBase||row[1].base))||row[0];
  button($('saved'),'thumb','<img src="'+FASTPAIR_MODELS[id].duoImg+'">',()=>{sessionStorage.addr=localStorage.getItem('addr:'+n);sessionStorage.preview='0';localStorage.last=n;switchViewFromModelID(FASTPAIR_MODELS[id],id)}).title=n;
 }
-button($('saved'),'round',icon('plus'),()=>{sessionStorage.openPicker='1';home()}).title=t('Choose headphones','Wybierz słuchawki');
 function line(label,ico,fn,value='',sw=null){
  let el=fn?button(cards,'line','',fn):block(cards,'line');
  if(ico)el.innerHTML=icon(ico);let b=document.createElement('b');b.textContent=tr(label);el.append(b);
