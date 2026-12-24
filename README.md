@@ -21,7 +21,7 @@ Windows 10 or 11 x64, .NET Framework 4.8, Microsoft Edge WebView2 Runtime and Bl
 
 Remove both earbuds before using the search tone. Firmware updates remain in the mobile application.
 
-This private edition includes model-specific product images and uses system fonts. Product artwork is not covered by the code license. See [third-party notices](licenses/NOTICES.txt) before redistribution. The application stores preferences locally under `%LOCALAPPDATA%\EarDesk`.
+Ear Desk includes model-specific product images and uses system fonts. See [third-party notices](licenses/NOTICES.txt) for licensing details. The application stores preferences locally under `%LOCALAPPDATA%\EarDesk`.
 
 ## Build and test
 

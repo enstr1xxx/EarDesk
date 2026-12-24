@@ -1,4 +1,4 @@
-EAR DESK   /   2.1.2   /   ENSTERRR
+EAR DESK   /   1.1   /   ENSTERRR
 
 Windows 10 or 11 x64 · Bluetooth Classic · .NET Framework 4.8 · Microsoft Edge WebView2 Runtime
 
