@@ -259,7 +259,7 @@ function render(){
  if(!demo)line('Bluetooth address',null,null,(sessionStorage.addr||'').toUpperCase().match(/../g)?.join(':'));
  line('Firmware version',null,null,firmwareVersion||'—');
  block(cards,'hint',t('Use Nothing X on your phone for firmware updates.','Aktualizacje oprogramowania są dostępne w Nothing X na telefonie.'));
- line('Ear Desk',null,null,'2.1.1 · ENSTERRR');break;
+ line('Ear Desk',null,null,'2.1.2 · ENSTERRR');break;
  }
 }
 function keyFor(k){return k==='c'&&!$('ring_button-c')?'l':k}

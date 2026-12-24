@@ -10,7 +10,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly:System.Reflection.AssemblyTitle("Ear Desk")]
 [assembly:System.Reflection.AssemblyProduct("Ear Desk")]
 [assembly:System.Reflection.AssemblyCompany("ENSTERRR")]
-[assembly:System.Reflection.AssemblyVersion("2.1.1.0")]
+[assembly:System.Reflection.AssemblyVersion("2.1.2.0")]
 class Desktop:Form {
  [System.Runtime.InteropServices.DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h,int id,ref int value,int size);
  protected override void OnHandleCreated(EventArgs e){base.OnHandleCreated(e);int on=1;DwmSetWindowAttribute(Handle,20,ref on,4);}
