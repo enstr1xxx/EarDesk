@@ -1,14 +1,18 @@
-EAR DESK   /   1.1   /   ENSTERRR
+EAR DESK   /   1.2   /   ENSTERRR
 
 Windows 10 or 11 x64 · Bluetooth Classic · .NET Framework 4.8 · Microsoft Edge WebView2 Runtime
 
 ENGLISH
 
+Settings next to Language controls Windows startup, notifications and updates.
+Close to keep Ear Desk running. Hover over the tray icon for battery levels, click to reopen, or right-click and choose Exit.
+Updates replace the app folder. Previous files are kept under .EarDesk-*/previous beside app.
+
 Extract the entire ZIP, then open app\EarDesk.exe. Keep the DLL files and ui folder beside it.
 This portable build is unsigned. Close other headphone control apps before connecting.
 
 1. Pair your headphones in Windows and connect them for audio.
-2. Select your headphones from the model list or use + to search. Choose the matching Bluetooth device.
+2. Select your headphones from the model list. Choose the matching Bluetooth device.
    Refresh with ↻ if you have just paired it. The list includes devices remembered by Windows.
 3. Choose Connect. Preview offline uses simulated data and sends nothing to your headphones.
 4. Use the language menu at the top right to switch between English and Polish.
@@ -19,18 +23,22 @@ This portable build is unsigned. Close other headphone control apps before conne
    Settings and the last selection are stored under %LOCALAPPDATA%\EarDesk.
 
 Hardware variant is hidden under Advanced for models with multiple device profiles.
-It determines the supported commands and settings. The default profile is a starting point.
-A Bluetooth name alone does not confirm the exact revision. Colour changes the picture.
+It determines the supported commands and settings. Use Automatic for detection or select the hardware code manually.
+A Bluetooth name alone does not confirm the exact revision. Pick a colour for preview. When connected, Fast Pair can identify the colour automatically.
 Features depend on the device and firmware. Use the mobile app to install firmware updates.
 
 POLSKI
+
+W Ustawieniach obok języka znajdziesz autostart, powiadomienia i aktualizacje.
+X chowa aplikację do zasobnika. Najedź na ikonę, aby sprawdzić baterie. Kliknij, aby otworzyć. Aby wyjść, kliknij prawym przyciskiem i wybierz Zakończ.
+Aktualizacja wymienia folder app. Poprzednie pliki zostają obok, w .EarDesk-*/previous.
 
 Wypakuj cały ZIP i otwórz app\EarDesk.exe. Zachowaj obok niego biblioteki DLL i katalog ui.
 Ta wersja przenośna nie ma podpisu cyfrowego. Zamknij inne aplikacje sterujące słuchawkami.
 
 1. Sparuj słuchawki w Windows i połącz je w celu odtwarzania dźwięku.
 2. W prawym górnym rogu wybierz Polski. Aplikacja zapamięta język.
-3. Kliknij nazwę modelu lub + i wybierz słuchawki. Wskaż odpowiednie urządzenie Bluetooth.
+3. Kliknij nazwę modelu i wybierz słuchawki. Wskaż odpowiednie urządzenie Bluetooth.
    Przycisk ↻ odświeża listę urządzeń zapisanych w Windows.
 4. Kliknij Połącz. Podgląd bez połączenia pokazuje przykładowe dane i nie wysyła poleceń.
 5. Przełącznik basu włącza efekt. Kliknij kafelek, aby ustawić jego poziom.
@@ -40,8 +48,8 @@ Ta wersja przenośna nie ma podpisu cyfrowego. Zamknij inne aplikacje sterujące
    Preferencje są przechowywane w %LOCALAPPDATA%\EarDesk.
 
 Wariant sprzętowy jest w opcjach zaawansowanych tylko dla modeli z kilkoma profilami.
-Określa obsługiwane polecenia i funkcje. Jeśli nie znasz kodu, zacznij od domyślnego.
-Sama nazwa Bluetooth nie potwierdza rewizji sprzętu. Kolor zmienia ilustrację.
+Określa obsługiwane polecenia i funkcje. Wybierz Automatycznie lub ustaw kod ręcznie.
+Sama nazwa Bluetooth nie potwierdza rewizji sprzętu. Kolor wybierasz do podglądu. Po połączeniu Fast Pair może go wykryć automatycznie.
 Dostępność funkcji zależy od modelu i oprogramowania. Aktualizacje wykonuj w aplikacji mobilnej.
 
 SOURCE

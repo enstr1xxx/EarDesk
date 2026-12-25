@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s);let pl=localStorage.lang==='pl';const t=(a,b)=>pl?b:a;
-const model=FASTPAIR_MODELS[localStorage.sku]||JSON.parse(localStorage.model),demo=sessionStorage.preview==='1',name=model.name.replace(/^(Buds Pro|Neckband Pro)$/,'CMF $1').replace(/^Ear /,'Nothing Ear ').replace('Nothing ear','Nothing Ear');
+let model=FASTPAIR_MODELS[localStorage.sku]||JSON.parse(localStorage.model),demo=sessionStorage.preview==='1',name=model.name.replace(/^(Buds Pro|Neckband Pro)$/,'CMF $1').replace(/^Ear /,'Nothing Ear ').replace('Nothing ear','Nothing Ear');
 const single=['B170','B164','B175','B186','B192'].includes(model.base);
 const d=document.createElement('main');d.id='desk';document.body.append(d);document.documentElement.lang=t('en','pl');
 const icons={
@@ -22,7 +22,16 @@ const originals=new WeakMap();
 const tr=s=>pl?words[s]||s:s;
 const labels={home:'My devices',settings:'Device Settings',controls:'Controls',eq:'Equalizer',about:'About',find:'Find my earbuds',dual:'Dual Connection',bass:model.name.includes('CMF')?'Ultra Bass':'Bass Enhance'};
 let view='home',side='l',last='',levels={};
-const originalBattery=window.setBattery;window.setBattery=(id,p)=>{levels[id]=p;originalBattery(id,p)};
+let batteryTimer;
+function reportPower(){
+ if(demo)return;
+ clearTimeout(batteryTimer);
+ batteryTimer=setTimeout(()=>{
+  const values=single||levels.s!==undefined?[levels.s]:[levels.l,levels.c,levels.r];
+  chrome.webview.postMessage('battery '+values.map(n=>Number.isFinite(n)?n:-1).join(','));
+ },80);
+}
+const originalBattery=window.setBattery;window.setBattery=(id,p)=>{levels[id]=p;reportPower();originalBattery(id,p)};
 const pop=$('popup_container'),eq=$('pages_container_two'),gest=$('test'),park=$('container_one');
 if(pop)document.body.append(pop);
 $('device_loading_overlay')?.remove();
@@ -104,22 +113,58 @@ window.addEventListener('desk-fit-open',()=>{
 modal.addEventListener('close',()=>art.classList.remove('testing'));
 if(pop)new MutationObserver(()=>{if(pop.style.zIndex==='1000')enter($('popup_content'),'translateY(9px) scale(.98)',200)}).observe(pop,{attributes:true,attributeFilter:['style']});
 
-const home=()=>location.replace('/index.html');
+const home=()=>{
+ $('return').disabled=$('exit').disabled=true;
+ $('deskState').textContent=t('Returning…','Powrót…');
+ location.replace('/index.html');
+};
 $('language').value=t('en','pl');$('language').onchange=e=>{localStorage.lang=e.target.value;pl=localStorage.lang==='pl';document.documentElement.lang=localStorage.lang;$('deskState').textContent=demo?t('Offline preview','Podgląd offline'):firmwareVersion?t('Connected','Połączono'):t('Connecting…','Łączenie…');$('exit').textContent=demo?t('Exit preview','Zakończ podgląd'):t('Disconnect','Rozłącz');$('return').title=t('Back','Wstecz');localize(eq);localize(gest);render()};
 $('exit').textContent=demo?t('Exit preview','Zakończ podgląd'):t('Disconnect','Rozłącz');$('exit').onclick=home;
 $('return').onclick=()=>view==='home'?home():navigate(view==='find'?'settings':'home');
 $('return').title=t('Back','Wstecz');
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open){if(pop?.style.zIndex==='1000')closePopUp();else if(view!=='home')$('return').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&!document.querySelector('#appPrefs[open]')){if(pop?.style.zIndex==='1000')closePopUp();else if(view!=='home')$('return').click()}});
 function button(parent,cls,html,fn){let b=document.createElement('button');b.className=cls;b.innerHTML=html;b.onclick=()=>{fn();sync()};parent.append(b);return b}
 function block(parent,cls,html=''){let el=document.createElement('div');el.className=cls;el.innerHTML=html;parent.append(el);return el}
 const cards=$('cards'),toggle=b=>'<i class="toggle '+(b?'on':'')+'"></i>',onOff=b=>tr(b?'On':'Off');
 const homeThumb=button($('saved'),'thumb on','<img src="'+model.duoImg+'">',()=>navigate('home'));homeThumb.title=name;
-for(const n of new Set(Object.values(FASTPAIR_MODELS).map(m=>m.name))){
+window.deskLanguage($('language'));
+if(!demo)chrome.webview.addEventListener('message',({data})=>{
+ if(typeof data!=='string'||!data.startsWith('colour '))return;
+ const [,addr,id]=data.split(' '),detected=FASTPAIR_MODELS[id];
+ if(addr!==sessionStorage.addr||detected?.name!==model.name)return;
+ const current=model.altBase||model.base;
+ const actual=detected.altBase||detected.base;
+ localStorage.setItem('fastpair:'+addr,id);
+ const manual=localStorage.getItem('manual:'+model.name)===current;
+ const v=manual?current:actual;
+ const key=v===actual?id:Object.keys(FASTPAIR_MODELS).find(k=>{
+  const m=FASTPAIR_MODELS[k];
+  return m.name===model.name&&(m.altBase||m.base)===v&&m.duoImg.split('_')[1]===detected.duoImg.split('_')[1];
+ });
+ if(!key)return;
+ // The profile controls the static UI and wire commands, so initialise it afresh once.
+ if(v!==current){
+  if(sessionStorage.correctedProfile===addr)return;
+  sessionStorage.correctedProfile=addr;
+  localStorage.setItem('variant:'+model.name,v);
+  localStorage.setItem('color:'+v,key);
+  localStorage.sku=key;localStorage.model=JSON.stringify(detected);
+  location.reload();
+  return;
+ }
+ model=FASTPAIR_MODELS[key];
+ localStorage.setItem('detected:'+addr,key);
+ localStorage.setItem('color:'+v,key);
+ localStorage.sku=key;localStorage.model=JSON.stringify(model);
+ homeThumb.querySelector('img').src=model.duoImg;
+ last='';sync();
+});
+if(!demo)for(const n of new Set(Object.values(FASTPAIR_MODELS).map(m=>m.name))){
  if(n===model.name||!localStorage.getItem('addr:'+n))continue;
  const row=Object.entries(FASTPAIR_MODELS).find(([,m])=>m.name===n&&(m.altBase||m.base)===localStorage.getItem('variant:'+n));
  if(!row)continue;
  const id=localStorage.getItem('color:'+(row[1].altBase||row[1].base))||row[0];
- button($('saved'),'thumb','<img src="'+FASTPAIR_MODELS[id].duoImg+'">',()=>{sessionStorage.addr=localStorage.getItem('addr:'+n);sessionStorage.preview='0';localStorage.last=n;switchViewFromModelID(FASTPAIR_MODELS[id],id)}).title=n;
+ button($('saved'),'thumb','<img src="'+FASTPAIR_MODELS[id].duoImg+'">',()=>{delete sessionStorage.correctedProfile;sessionStorage.addr=localStorage.getItem('addr:'+n);sessionStorage.preview='0';localStorage.last=n;switchViewFromModelID(FASTPAIR_MODELS[id],id)}).title=n;
 }
 function line(label,ico,fn,value='',sw=null){
  let el=fn?button(cards,'line','',fn):block(cards,'line');
@@ -203,7 +248,7 @@ function settings(){
  line('Find my earbuds','find',()=>navigate('find'));
  line(t('Forget device','Zapomnij urządzenie'),'close',()=>{
  ask(t('Forget device?','Zapomnieć urządzenie?'),t('Remove this device from Ear Desk? Windows will keep the Bluetooth pairing.','Usunąć urządzenie z Ear Desk? Parowanie Bluetooth w Windows pozostanie bez zmian.'),t('Forget','Zapomnij'),[model.duoImg],()=>{
- localStorage.removeItem('addr:'+model.name);localStorage.removeItem('variant:'+model.name);localStorage.removeItem('color:'+(model.altBase||model.base));localStorage.removeItem('last');home()})
+ localStorage.removeItem('manual:'+model.name);localStorage.removeItem('fastpair:'+sessionStorage.addr);localStorage.removeItem('detected:'+sessionStorage.addr);localStorage.removeItem('addr:'+model.name);localStorage.removeItem('variant:'+model.name);localStorage.removeItem('color:'+(model.altBase||model.base));localStorage.removeItem('last');home()})
  }).classList.add('alert')
 }
 function render(){
@@ -237,6 +282,8 @@ function render(){
  case 'bass':{
  line(labels.bass,'bass',changeBass,'',isBass());
  const box=block(cards,'surface');const val=block(box,'');const range=document.createElement('input');range.type='range';range.min=1;range.max=usesThreeStageBass()?2:5;range.value=bass_enhance[1]||1;range.disabled=!isBass();
+ range.className='bassRange';
+ range.setAttribute('aria-label',labels.bass);
  range.oninput=()=>val.textContent=t('Level ','Poziom ')+range.value;range.oninput();range.onchange=()=>{setBassLevel(+range.value,true);sync()};box.append(range);break}
  case 'dual':line('Dual Connection','dual',()=>$('dual_connect_enable').click(),'',checked('dual_connect_enable'));
  if(checked('dual_connect_enable'))line(t('Manage devices','Zarządzaj urządzeniami'),'settings',openDualConnectManagerIfEnabled);break;
@@ -259,7 +306,7 @@ function render(){
  if(!demo)line('Bluetooth address',null,null,(sessionStorage.addr||'').toUpperCase().match(/../g)?.join(':'));
  line('Firmware version',null,null,firmwareVersion||'—');
  block(cards,'hint',t('Use Nothing X on your phone for firmware updates.','Aktualizacje oprogramowania są dostępne w Nothing X na telefonie.'));
- line('Ear Desk',null,null,'1.1 · ENSTERRR');break;
+ line('Ear Desk',null,null,'1.2 · ENSTERRR');break;
  }
 }
 function keyFor(k){return k==='c'&&!$('ring_button-c')?'l':k}
@@ -276,6 +323,33 @@ function sync(){
  })
 }
 }
+// Match the fill and detents to the thumb's actual travel.
+function paintRange(el){
+ const min=Number(el.min||0),max=Number(el.max||100);
+ const ratio=(el.valueAsNumber-min)/(max-min||1);
+ const vertical=el.closest('#advanced_eq_gain_row');
+ const radius=vertical?11:el.classList.contains('bassRange')?15:13;
+ el.style.setProperty('--fill','calc('+ratio*100+'% + '+(1-2*ratio)*radius+'px)');
+ if(el.classList.contains('bassRange')){
+  el.setAttribute('aria-valuetext',t('Level ','Poziom ')+el.value);
+  const dots=[];
+  for(let n=min;n<=max;n++){
+   const x=(n-min)/(max-min);
+   dots.push('radial-gradient(circle at calc('+100*x+'% + '+(1-2*x)*radius+'px) 50%, '+(n<el.valueAsNumber?'#666':'#999')+' 2px,transparent 2.6px)');
+  }
+  el.style.setProperty('--dots',dots.join(','));
+ }
+}
+const slider='input[type=range]';
+document.addEventListener('input',e=>{if(e.target.matches(slider))paintRange(e.target)},true);
+new MutationObserver(records=>{
+ for(const record of records)for(const node of record.addedNodes){
+  if(node.nodeType!==1)continue;
+  if(node.matches(slider))paintRange(node);
+  else node.querySelectorAll(slider).forEach(paintRange);
+ }
+}).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll(slider).forEach(paintRange);
 if(gest)new MutationObserver(()=>localize(gest)).observe(gest,{childList:true,subtree:true});
 sync();setInterval(sync,350);setInterval(()=>{if(!demo&&SPPsocket)sendBattery()},30000);
 })();

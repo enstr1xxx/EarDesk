@@ -19,8 +19,6 @@
 //       actionToIndex: {10:0, 20:0, 21:0, 22:0, 11:1},  // protocol action code -> option index
 //       ancToggle: { selectorName: "anc_selector_tap", panelId: "anc_tap_settings", mergedIndex: 0 },
 //       subtitleId: "settings_subtitle_tap_and_hold",
-//       loadSuffix: "",                 // literal HTML appended in loadCurrentGestures
-//       changeSuffix: "",               // literal HTML appended live, in changeGesture's listener
 //       neverCloseOnChange: false,      // true only for flaaffy's double_pinch_and_hold quirk
 //       alwaysCloseOnChange: false,     // true for elekid's button_press/button_hold, which close
 //                                       // even when the new value is "Noise control"
@@ -108,7 +106,7 @@ function loadCurrentGesturesGeneric(side, topology, slots) {
         var slot = slots[i];
         var el = document.getElementById(slot.subtitleId);
         if (!el) continue;
-        el.innerHTML = window[gestureCurrentVarName(topology, side, slot)] + (slot.loadSuffix || "");
+        el.textContent = window[gestureCurrentVarName(topology, side, slot)] ?? "";
     }
 }
 
@@ -151,7 +149,7 @@ function renderGestureChangePopup(type, topology, slots) {
 
     document.getElementById("list_container").addEventListener("change", function (e) {
         var value = document.getElementById("list_container").value;
-        document.getElementById(slot.subtitleId).innerHTML = value + (slot.changeSuffix || "");
+        document.getElementById(slot.subtitleId).textContent = value;
         if (slot.ancToggle) {
             if (value == "Noise control") {
                 document.getElementById(slot.ancToggle.panelId).style.display = "grid";

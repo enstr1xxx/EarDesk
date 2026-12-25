@@ -1319,6 +1319,7 @@ let dualConnectList = [];
 
 let awaitingReboot = false;
 let rebootPopupShown = false;
+let previewRebootTimer;
 
 function prepareForReboot() {
     awaitingReboot = true;
@@ -1326,6 +1327,15 @@ function prepareForReboot() {
 
 function showRebootingPopup() {
     rebootPopupShown = true;
+    if (sessionStorage.preview === "1") {
+        awaitingReboot = false;
+        clearTimeout(previewRebootTimer);
+        previewRebootTimer = setTimeout(() => {
+            previewRebootTimer = null;
+            rebootPopupShown = false;
+            if (document.querySelector("#popup_content img[alt=loading_animation]")) closePopUp();
+        }, 2000);
+    }
     document.getElementById("popup_container").style.opacity = "100";
     document.getElementById("popup_container").style.zIndex = "1000";
     document.getElementById("popup_content").style.zIndex = "1001";
@@ -1335,6 +1345,7 @@ function showRebootingPopup() {
 }
 
 function closeRebootPopupIfShown() {
+    if (previewRebootTimer) return;
     if (rebootPopupShown) {
         rebootPopupShown = false;
         closePopUp();

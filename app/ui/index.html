@@ -1,13 +1,13 @@
 <!doctype html><html><meta charset="utf-8"><title>Ear Desk</title><link rel="stylesheet" href="desk.css">
 <body class="ear"><main id="desk">
-<header><h1 data-pl="Moje urządzenia">My devices</h1><div class="dhead"><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option></select><button class="round" id="add" style="font-size:28px">+</button></div></header>
+<header><h1 data-pl="Moje urządzenia">My devices</h1><div class="dhead"><select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option></select></div></header>
 <div class="layout"><article class="hero"><img class="product" id="product" alt=""><h2 id="title"></h2><div id="colors"></div></article>
 <section class="stack form">
 <div class="surface"><label data-pl="Model słuchawek">Headphones</label><button id="pick" class="field"><span id="picked"></span><span>›</span></button>
 <details id="advanced" style="margin-top:18px"><summary data-pl="Zaawansowane">Advanced</summary>
 <label data-pl="Wariant sprzętowy" for="variant">Hardware variant</label><select id="variant"></select>
-<small data-pl="Kod profilu słuchawek. Określa funkcje i polecenia Bluetooth. Zostaw domyślny, chyba że znasz inny kod swojego urządzenia.">The hardware code determines available features and Bluetooth commands. Keep the default unless you know your device uses another code.</small></details></div>
-<div class="surface"><label for="device">Bluetooth</label><div class="drow"><select id="device"></select><button class="round" style="background:#333;font-size:23px" id="refresh">↻</button></div><small style="margin-top:15px" id="info"></small></div>
+<small data-pl="Fast Pair rozpoznaje wariant po połączeniu. W razie braku odczytu używany jest ostatni rozpoznany lub domyślny wariant.">Fast Pair detects the variant when you connect. If unavailable, the last detected or default variant is used.</small></details></div>
+<div class="surface"><label for="device">Bluetooth</label><div class="drow"><select id="device"></select><button class="round" style="background:#333;font-size:23px" id="refresh">↻</button></div><small style="margin-top:15px" id="info" aria-live="polite"></small></div>
 <button class="primary" id="go" data-pl="Połącz">Connect</button><button class="secondary" id="demo" data-pl="Podgląd bez połączenia">Preview offline</button>
 </section></div>
 <footer><span>Ear Desk by ENSTERRR</span><button class="smallbtn" id="settings" data-pl="Ustawienia Bluetooth ↗">Bluetooth settings ↗</button></footer>
@@ -18,8 +18,8 @@ const pl=localStorage.lang==='pl',t=(en,pol)=>pl?pol:en;
 document.documentElement.lang=t('en','pl');
 if(pl)for(const e of document.querySelectorAll('[data-pl]'))e.textContent=e.dataset.pl;
 const $=id=>document.getElementById(id),post=s=>chrome.webview.postMessage(s);
-$('lang').value=t('en','pl');$('lang').onchange=e=>{localStorage.lang=e.target.value;sessionStorage.keepName=$('models').value;sessionStorage.keepSku=sku;location.reload()};
-$('add').title=t('Choose a model','Wybierz model');$('refresh').title=t('Refresh','Odśwież');
+$('lang').value=t('en','pl');$('lang').onchange=e=>{localStorage.lang=e.target.value;sessionStorage.keepName=$('models').value;sessionStorage.keepSku=sku;sessionStorage.keepMode=$('variant').value;location.reload()};
+$('refresh').title=t('Refresh','Odśwież');
 $('filter').placeholder=t('Search headphones','Szukaj słuchawek');
 const all=Object.entries(FASTPAIR_MODELS),display=n=>n.replace(/^(Buds Pro|Neckband Pro)$/,'CMF $1').replace(/^Ear /,'Nothing Ear ').replace('Nothing ear','Nothing Ear');
 const names=[...new Set(all.map(([,m])=>m.name))].sort((a,b)=>display(a).localeCompare(display(b),'en',{numeric:true}));
@@ -29,7 +29,7 @@ function catalog(){
  const b=document.createElement('button'),img=new Image();img.src=all.find(([,m])=>m.name===n)[1].duoImg;img.loading='lazy';b.append(img,display(n));b.onclick=()=>{choose(n);$('picker').close()};$('list').append(b)
  }
 }
-$('filter').oninput=catalog;$('pick').onclick=$('add').onclick=()=>{$('filter').value='';catalog();$('picker').showModal();$('filter').focus()};
+$('filter').oninput=catalog;$('pick').onclick=()=>{$('filter').value='';catalog();$('picker').showModal();$('filter').focus()};
 
 const palette={black:'#252527',white:'#fafaf8',blue:'#7694b0',yellow:'#ffd128',orange:'#ff5428',pink:'#f4baca',green:'#98a187',grey:'#858584',silver:'#ccc'};
 let sku,devices={};
@@ -38,14 +38,25 @@ function choose(name){
  $('models').value=name;$('title').textContent=display(name);
  $('picked').textContent=display(name);
  const versions=[...new Set(all.filter(([,m])=>m.name===name).map(([,m])=>m.altBase||m.base))];
- $('variant').replaceChildren(...versions.map((v,i)=>new Option(v+(i?'':t(' · default',' · domyślny')),v)));
- let prev=localStorage.getItem('variant:'+name);
- if(versions.includes(prev))$('variant').value=prev;
+ $('variant').replaceChildren(new Option(t('Automatic','Automatycznie'),'auto'),...versions.map(v=>new Option(v,v)));
+ const override=localStorage.getItem('manual:'+name);
+ if(versions.includes(override))$('variant').value=override;
  document.getElementById('advanced').hidden=versions.length===1;
  paint();match();
 }
+function detectedModel(){
+ const n=$('models').value,addr=$('device').value||localStorage.getItem('addr:'+n);
+ const m=FASTPAIR_MODELS[localStorage.getItem('fastpair:'+addr)];
+ return m?.name===n?m:null;
+}
+function profile(){
+ const menu=$('variant'),m=detectedModel();
+ const code=m&&(m.altBase||m.base);
+ menu.options[0].text=t('Automatic','Automatycznie')+(code?' · '+code:'');
+ return menu.value==='auto'?(code||menu.options[1].value):menu.value;
+}
 function paint(){
- const v=$('variant').value; 
+ const v=profile();
  const rows=all.filter(([,m])=>m.name===$('models').value && (m.altBase||m.base)===v);
  $('colors').replaceChildren();const used=new Set();
  for(const [id,m] of rows){
@@ -63,26 +74,54 @@ function match(){
  $('device').onchange();
 }
 $('device').onchange=()=>{
+ if(pending)return;
+ const auto=detectedModel();
+ const v=profile();
+ if($('variant').value==='auto' && (FASTPAIR_MODELS[sku]?.altBase||FASTPAIR_MODELS[sku]?.base)!==v)paint();
+ if(auto && (auto.altBase||auto.base)===v)
+  [...$('colors').children].find(b=>b.title===auto.duoImg.split('_')[1])?.click();
  $('go').disabled=!$('device').value;
  $('info').textContent=$('go').disabled?t('Pair in Windows, then refresh the device list.','Sparuj w Windows i odśwież listę urządzeń.'):t('Make sure your headphones are connected to Windows.','Upewnij się, że słuchawki są połączone z Windows.');
 };
+let pending=false;
 function start(demo){
- const n=$('models').value,v=$('variant').value;
+ if(pending||(!demo&&!$('device').value))return;
+ pending=true;
+ const btn=$(demo?'demo':'go');
+ btn.textContent=demo?t('Loading offline preview…','Wczytywanie podglądu…'):t('Connecting…','Łączenie…');
+ btn.setAttribute('aria-busy','true');
+ $('go').disabled=$('demo').disabled=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>launch(demo)));
+}
+function launch(demo){
+ const n=$('models').value,v=profile();
  if(!demo){
  if(!$('device').value)return;
  localStorage.setItem('addr:'+n,$('device').value);sessionStorage.addr=$('device').value;
+ if($('variant').value==='auto')localStorage.removeItem('manual:'+n);
+ else localStorage.setItem('manual:'+n,v);
+ delete sessionStorage.correctedProfile;
+ const auto=localStorage.getItem('fastpair:'+sessionStorage.addr);
+ if(FASTPAIR_MODELS[auto]?.name===n && (FASTPAIR_MODELS[auto].altBase||FASTPAIR_MODELS[auto].base)===v)sku=auto;
  }
- localStorage.setItem('variant:'+n,v);localStorage.setItem('color:'+v,sku);localStorage.last=n;
+ if(!demo){localStorage.setItem('variant:'+n,v);localStorage.setItem('color:'+v,sku);}localStorage.last=n;
  sessionStorage.preview=demo?'1':'0';switchViewFromModelID(FASTPAIR_MODELS[sku],sku);
 }
 $('go').onclick=()=>start(false);$('demo').onclick=()=>start(true);
 $('models').onchange=e=>choose(e.target.value);$('variant').onchange=paint;
 
 $('settings').onclick=()=>post('settings');$('refresh').onclick=()=>post('list');
-chrome.webview.addEventListener('message',e=>{if(e.data.startsWith('list ')){devices=JSON.parse(e.data.slice(5));const norm=s=>s.toLowerCase().replace(/nothing|cmf|[^a-z0-9]/g,'');const found=names.find(n=>Object.values(devices).some(d=>norm(d)===norm(n)));if(!window.initialized&&!localStorage.last&&found)choose(found);window.initialized=true;match();if(sessionStorage.failure){$('info').textContent=sessionStorage.failure;sessionStorage.removeItem('failure')}}});
+chrome.webview.addEventListener('message',e=>{if(e.data.startsWith('list ')){devices=JSON.parse(e.data.slice(5));const norm=s=>s.toLowerCase().replace(/nothing|cmf|[^a-z0-9]/g,'');const found=names.find(n=>Object.values(devices).some(d=>norm(d)===norm(n)));if(!window.initialized&&!localStorage.last&&found)choose(found);window.initialized=true;match();if(sessionStorage.failure){
+ const message=sessionStorage.failure;
+ const title=document.createElement('strong');
+ title.className='failureTitle';
+ const end=message.indexOf('. ')+1;
+ title.textContent=message.slice(0,end||message.length);
+ $('info').replaceChildren(title,end?message.slice(end):'');
+ sessionStorage.removeItem('failure')}}});
 choose(sessionStorage.keepName||(names.includes(localStorage.last)?localStorage.last:names[0]));
-if(sessionStorage.keepName){const m=FASTPAIR_MODELS[sessionStorage.keepSku];if(m){$('variant').value=m.altBase||m.base;paint();[...$('colors').children].find(b=>b.title===m.duoImg.split('_')[1])?.click()}window.initialized=true;delete sessionStorage.keepName;delete sessionStorage.keepSku}
-if(sessionStorage.openPicker){delete sessionStorage.openPicker;$('add').click()}
+if(sessionStorage.keepName){const m=FASTPAIR_MODELS[sessionStorage.keepSku];if(m){$('variant').value=sessionStorage.keepMode||'auto';delete sessionStorage.keepMode;paint();[...$('colors').children].find(b=>b.title===m.duoImg.split('_')[1])?.click()}window.initialized=true;delete sessionStorage.keepName;delete sessionStorage.keepSku}
+if(sessionStorage.openPicker){delete sessionStorage.openPicker;$('pick').click()}
+window.deskLanguage($('lang'));
 post('list');
 </script></html>
-

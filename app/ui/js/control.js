@@ -806,3 +806,109 @@ function setANCStatus(status) {
 }
 
 
+
+globalThis.deskLanguage=function(select){
+ const box=document.createElement('div'),trigger=document.createElement('button'),list=document.createElement('div');
+ box.className='locale';list.className='localeList';list.hidden=true;
+ trigger.className='localeButton';trigger.setAttribute('aria-expanded','false');
+ select.before(box);select.hidden=true;box.append(trigger,list);
+ installSettings(box,select);
+ function update(){
+  trigger.textContent=select.selectedOptions[0].text;
+  trigger.setAttribute('aria-label',(select.value==='pl'?'Język, ':'Language, ')+trigger.textContent);
+  for(const item of list.children)item.setAttribute('aria-pressed',String(item.value===select.value));
+ }
+ function toggle(open){
+  list.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+  if(open)list.children[select.selectedIndex].focus();
+ }
+ for(const opt of select.options){
+  const item=document.createElement('button');
+  item.textContent=opt.text;item.value=item.lang=opt.value;
+  item.onclick=()=>{
+   toggle(false);trigger.focus();
+   if(select.value===item.value)return;
+   select.value=item.value;update();select.dispatchEvent(new Event('change'));
+  };
+  list.append(item);
+ }
+ trigger.onclick=()=>toggle(list.hidden);
+ box.onkeydown=e=>{
+  if(e.key==='Escape'&&!list.hidden){e.stopPropagation();toggle(false);trigger.focus()}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+   e.preventDefault();
+   if(list.hidden)toggle(true);
+   else (e.target===list.firstChild?list.lastChild:list.firstChild).focus();
+  }
+ };
+ document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))toggle(false)});
+ box.onfocusout=e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))toggle(false)};
+ update();
+};
+
+// Shared by the device catalogue and every model page.
+function installSettings(locale,language){
+ const t=(en,pl)=>language.value==='pl'?pl:en;
+ const send=cmd=>chrome.webview.postMessage('prefs '+cmd);
+ const open=document.createElement('button'),dialog=document.createElement('dialog');
+ open.className='appSettings';dialog.id='appPrefs';dialog.setAttribute('aria-labelledby','prefHeading');
+ open.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span></span>';
+ locale.after(open);document.getElementById('desk').append(dialog);
+ let state={state:'idle'},failure=false;
+ function label(){
+  open.title=open.lastChild.textContent=t('Settings','Ustawienia');
+  open.setAttribute('aria-label',open.title);
+  send(language.value);
+ }
+ language.addEventListener('change',label);
+ function render(){
+  const focused=document.activeElement.id;
+  dialog.replaceChildren();
+  function add(parent,tag,cls,text){
+   const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+  }
+  const header=add(dialog,'div','drow','');
+  add(header,'h2','',open.title).id='prefHeading';
+  const close=add(header,'button','round','✕');close.id='closePrefs';
+  close.setAttribute('aria-label',t('Close','Zamknij'));close.onclick=()=>dialog.close();
+  function toggle(key,cmd,title,hint){
+   const row=add(dialog,'button','prefRow','');
+   row.id='pref-'+key;row.setAttribute('role','switch');row.setAttribute('aria-checked',String(!!state[key]));
+   const text=add(row,'span','','');add(text,'b','',title);add(text,'small','',hint);
+   add(row,'i','toggle'+(state[key]?' on':''),'');
+   row.disabled=state[key]===undefined;
+   row.onclick=()=>{row.disabled=true;send(cmd+(state[key]?' off':' on'))};
+  }
+  toggle('startup','startup',t('Start with Windows','Uruchamiaj z Windows'),t('Start in the system tray when you sign in.','Po zalogowaniu uruchom w zasobniku systemowym.'));
+  toggle('notifications','alerts',t('Windows notifications','Powiadomienia Windows'),t('Connection changes and low battery at 20%.','Zmiany połączenia i niski poziom baterii przy 20%.'));
+  const box=add(dialog,'section','prefUpdate','');
+  add(box,'b','',t('Updates','Aktualizacje'));
+  const info=add(box,'small','', 'Ear Desk '+(state.version||'').replace(/(\.0){2}$/,''));
+  const text={
+   checking:t('Checking GitHub…','Sprawdzanie w GitHub…'),
+   current:t('You’re up to date.','Masz najnowszą wersję.'),
+   available:t('Available: ','Dostępna wersja: ')+state.latest+t('. Installation will restart Ear Desk.','. Instalacja uruchomi Ear Desk ponownie.'),
+   downloading:t('Downloading and verifying…','Pobieranie i weryfikacja…'),
+   error:t('Update failed. Check your connection and try again.','Błąd aktualizacji. Sprawdź połączenie i spróbuj ponownie.')
+  };
+  if(text[state.state])info.textContent+=' · '+text[state.state];
+  info.setAttribute('role','status');
+  const ready=state.state==='available';
+  const update=add(box,'button','primary',ready?t('Install and restart','Zainstaluj i uruchom ponownie'):t('Check for updates','Sprawdź aktualizacje'));
+  update.id='checkRelease';update.disabled=['checking','downloading'].includes(state.state);
+  update.onclick=()=>{update.disabled=true;send(ready?'install':'check')};
+  if(failure)add(dialog,'p','failureTitle',t('Could not save this setting.','Nie udało się zapisać ustawienia.'));
+  add(dialog,'small','prefHint',t('Closing the window keeps Ear Desk in the tray. Right-click its icon and select Exit to quit.','Zamknięcie okna zostawia Ear Desk w zasobniku. Kliknij ikonę prawym przyciskiem i wybierz Zakończ, aby wyjść.'));
+  if(dialog.open)dialog.querySelector('#'+(focused||'closePrefs'))?.focus();
+ }
+ open.onclick=()=>{render();dialog.showModal();send('get')};
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover'))dialog.close()};
+ chrome.webview.addEventListener('message',({data})=>{
+  if(typeof data!=='string'||(!data.startsWith('prefs ')&&data!=='prefsError'))return;
+  failure=data==='prefsError';
+  if(!failure)state=JSON.parse(data.slice(6));
+  if(dialog.open)render();
+ });
+ label();
+}

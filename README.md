@@ -14,6 +14,9 @@ Windows 10 or 11 x64, .NET Framework 4.8, Microsoft Edge WebView2 Runtime and Bl
 
 ## Features
 
+- System tray battery status, optional startup with Windows and low battery alerts
+- In-app update checks and SHA-256 verification of Windows x64 downloads
+- Automatic colour and hardware profile detection on devices that report a known Fast Pair ID
 - Battery levels, ANC strength, transparency and spatial audio
 - EQ, bass enhancement, low latency and dual connection
 - Gesture mapping, ear tip fit test and earbud search
@@ -21,7 +24,7 @@ Windows 10 or 11 x64, .NET Framework 4.8, Microsoft Edge WebView2 Runtime and Bl
 
 Remove both earbuds before using the search tone. Firmware updates remain in the mobile application.
 
-Ear Desk includes model-specific product images and uses system fonts. See [third-party notices](licenses/NOTICES.txt) for licensing details. The application stores preferences locally under `%LOCALAPPDATA%\EarDesk`.
+Ear Desk includes model-specific product images and uses system fonts. See [third-party notices](licenses/NOTICES.txt) for licensing details. Close the window to keep Ear Desk running. Right-click the tray icon and choose **Exit** to quit. Use **Settings** to change startup, notifications and updates. The application stores WebView preferences locally under `%LOCALAPPDATA%\EarDesk`.
 
 ## Build and test
 
